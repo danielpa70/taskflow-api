@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# Debug logs
+npm-debug.log*
+
+# Prisma compiled files
+prisma/*.js
+prisma/*.d.ts
+prisma/*.d.ts.map
+
+# OpenCode internal
+.codegraph/
+.omo/

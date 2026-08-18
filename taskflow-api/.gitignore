@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+prisma/*.js
+prisma/*.d.ts
+prisma/*.d.ts.map
+
+# environment
+.env
+.env.local
+.env.*.local
+!.env.test
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# test
+coverage/
+
+# debug
+npm-debug.log*
