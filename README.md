@@ -1,36 +1,135 @@
-# Fiverr Freelancer — Proyecto de Daniel
+# TaskFlow API
 
-Carpeta de trabajo y documentación del proyecto de perfil freelancer en Fiverr.
+A production-ready REST API for task management built with Node.js, Express, TypeScript, and PostgreSQL.
 
-## Contexto
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5.2-green?logo=express&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-5.22-2D3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-53%20passing-brightgreen)
 
-- Perfil personal de Fiverr creado (sin publicar nada aún).
-- Objetivo: vender servicios de **desarrollo backend (Node.js / TypeScript)** con entrega fullstack asistida por IA.
-- Situación real declarada: backend es la fortaleza; frontend casi nulo (dependerá de IA); portafolio por construir.
+## Features
 
-## Decisiones clave (resumen)
+- **JWT Authentication** — Access + refresh token rotation with Passport.js
+- **Role-Based Access Control** — Owner/Admin/Member roles per project
+- **Zod Validation** — Single source of truth for validation, types, and Swagger
+- **Prisma ORM** — Type-safe database access with PostgreSQL
+- **Swagger/OpenAPI** — Auto-generated API documentation
+- **TDD Methodology** — Tests written before implementation (Red → Green → Refactor)
 
-| Tema | Decisión |
-|---|---|
-| Freelancer vs. Agencia | **Freelancer primero** (el perfil de agencia es por invitación y exige empresa con 3+ personas). La conversión posterior conserva historial. |
-| Posicionamiento | **Backend-first**: ancla en REST APIs Node/TS. Fullstack como paquete premium (condicional a practicar el flujo IA-frontend). |
-| Portafolio | **3 proyectos spec-work** antes de lanzar (1-2 semanas): REST API, fullstack, integración IA. |
-| Precios | Lanzamiento ~25% bajo mercado; subir a mercado tras 10 reseñas. |
-| Lanzamiento | Gig 1 ancla (REST API) → Gig 2 (integración IA) → Gig 3 (fullstack) tras primeras reseñas. |
+## Tech Stack
 
-## Documentos
+| Layer | Technology |
+|-------|------------|
+| Runtime | Node.js 20 LTS |
+| Framework | Express 5 |
+| Language | TypeScript (strict mode) |
+| ORM | Prisma 5 |
+| Database | PostgreSQL |
+| Auth | Passport.js + JWT |
+| Validation | Zod |
+| Testing | Jest + Supertest |
+| Docs | Swagger/OpenAPI |
 
-- [docs/01-decision-freelancer-vs-agencia.md](docs/01-decision-freelancer-vs-agencia.md) — análisis completo de la decisión.
-- [docs/02-estrategia-perfil.md](docs/02-estrategia-perfil.md) — posicionamiento, copy del perfil y gig, plan de spec-work y lanzamiento.
-- [docs/03-plan-proyecto-es.md](docs/03-plan-proyecto-es.md) — plan detallado Proyecto 1 (TaskFlow API) en español.
-- [docs/03-plan-proyecto-en.md](docs/03-plan-proyecto-en.md) — Project 1 plan (TaskFlow API) in English.
+## Quick Start
 
-## Estado del proyecto
+```bash
+# Clone the repository
+git clone https://github.com/your-username/taskflow-api.git
+cd taskflow-api
 
-- [ ] Spec-work: Proyecto 1 (REST API)
-- [ ] Spec-work: Proyecto 2 (Fullstack con IA)
-- [ ] Spec-work: Proyecto 3 (Integración IA)
-- [ ] Perfil completo en Fiverr (verificación, skills, portafolio)
-- [ ] Gig 1 publicado (REST API Node/TS)
-- [ ] Primeras 5-10 reseñas
-- [ ] Subir precios a mercado + Gigs 2 y 3
+# Install dependencies
+npm install
+
+# Generate Prisma client
+npm run db:generate
+
+# Run tests
+npm test
+
+# Start development server
+npm run dev
+```
+
+## API Endpoints
+
+### Authentication
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/register` | Create new account |
+| POST | `/api/auth/login` | Get access + refresh tokens |
+| POST | `/api/auth/refresh` | Rotate refresh token |
+| POST | `/api/auth/logout` | Revoke refresh token |
+| GET | `/api/auth/me` | Get current user profile |
+| PATCH | `/api/auth/me` | Update profile |
+
+### Projects
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects` | List user's projects |
+| POST | `/api/projects` | Create project |
+| GET | `/api/projects/:id` | Get project details |
+| PATCH | `/api/projects/:id` | Update project |
+| DELETE | `/api/projects/:id` | Delete project |
+
+### Tasks
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/projects/:id/tasks` | List tasks with filters |
+| POST | `/api/projects/:id/tasks` | Create task |
+| PATCH | `/api/tasks/:id` | Update task |
+| DELETE | `/api/tasks/:id` | Delete task |
+
+## Project Structure
+
+```
+taskflow-api/
+├── src/
+│   ├── config/          # Environment, Swagger setup
+│   ├── middlewares/      # Error handler, auth middleware
+│   ├── routes/          # Express routers
+│   ├── schemas/         # Zod validation schemas
+│   ├── services/        # Business logic
+│   ├── controllers/     # HTTP handlers
+│   └── utils/           # ApiError, asyncHandler
+├── tests/
+│   ├── schemas/         # Schema validation tests
+│   ├── health.test.ts   # Health check tests
+│   └── errorHandler.test.ts
+├── prisma/
+│   ├── schema.prisma    # Database schema
+│   └── seed.ts          # Demo data
+└── docs/
+    ├── 04-database-erd.md      # Entity-Relationship diagram
+    └── 05-implementation-checklist.md
+```
+
+## Database Schema
+
+![ERD](docs/04-database-erd.md)
+
+## Development
+
+```bash
+# Run tests
+npm test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:cov
+
+# Lint code
+npm run lint
+
+# Format code
+npm run format
+
+# Build for production
+npm run build
+```
+
+## License
+
+MIT

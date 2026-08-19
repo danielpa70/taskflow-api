@@ -33,3 +33,9 @@ prisma/*.d.ts.map
 # OpenCode internal
 .codegraph/
 .omo/
+
+# Internal strategy docs (not for portfolio)
+docs/01-decision-freelancer-vs-agencia.md
+docs/02-estrategia-perfil.md
+docs/03-plan-proyecto-es.md
+docs/03-plan-proyecto-en.md
