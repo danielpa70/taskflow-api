@@ -106,7 +106,65 @@ taskflow-api/
 
 ## Database Schema
 
-![ERD](docs/04-database-erd.md)
+```mermaid
+erDiagram
+    USERS {
+        uuid id PK
+        varchar email UK
+        varchar name
+        varchar password_hash
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    REFRESH_TOKENS {
+        uuid id PK
+        varchar token_hash UK
+        uuid user_id FK
+        timestamp expires_at
+        timestamp revoked_at
+        timestamp created_at
+    }
+
+    PROJECTS {
+        uuid id PK
+        varchar name
+        text description
+        uuid owner_id FK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_MEMBERS {
+        uuid project_id FK,PK
+        uuid user_id FK,PK
+        enum role
+        timestamp created_at
+    }
+
+    TASKS {
+        uuid id PK
+        uuid project_id FK
+        uuid created_by_id FK
+        uuid assignee_id FK
+        varchar title
+        text description
+        enum status
+        enum priority
+        timestamp due_date
+        int position
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USERS ||--o{ REFRESH_TOKENS : "has"
+    USERS ||--o{ PROJECTS : "owns"
+    USERS ||--o{ PROJECT_MEMBERS : "membership"
+    PROJECTS ||--o{ PROJECT_MEMBERS : "has members"
+    PROJECTS ||--o{ TASKS : "contains"
+    USERS ||--o{ TASKS : "creates"
+    USERS |o--o{ TASKS : "assigned to"
+```
 
 ## Development
 
